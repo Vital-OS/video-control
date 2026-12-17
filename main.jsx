@@ -1,20 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RefreshCw, Video, ExternalLink, Check, Trash2, ChevronDown, ArrowRightLeft, X } from 'lucide-react';
-import { loginEmail, loginGoogle, logoutPhotos } from '../photoAuth.js';
-import { deleteExerciseVideo, moveExerciseVideo, uploadExerciseVideo } from '../exerciseVideoCloud.js';
-import ExerciseVideoUpload from '../ExerciseVideoUpload.jsx';
+import { loginEmail, loginGoogle, logoutPhotos } from './photoAuth.js';
+import { deleteExerciseVideo, moveExerciseVideo, uploadExerciseVideo } from './exerciseVideoCloud.js';
+import ExerciseVideoUpload from './ExerciseVideoUpload.jsx';
 import ProClipEditor from './ProClipEditor.jsx';
-import ExerciseClipEditor from '../ExerciseClipEditor.jsx';
+import ExerciseClipEditor from './ExerciseClipEditor.jsx';
 import { takeSharedVideo, registerWorker, useTouchLayout } from './pwa.js';
 import { serverStatus } from './serverApi.js';
-import { SIXPACK_VERIFIED_WORKOUTS } from '../sixpackData.generated.js';
+import { SIXPACK_VERIFIED_WORKOUTS } from './sixpackData.generated.js';
 import { setVideoStatus, setVideoClip, videoUrl } from './cloud.js';
 import { useVideoLibrary, problem } from './store.js';
 import { DOMAINS, activeDomain, nameIn } from './domains.js';
 import { useHashRoute } from './router.js';
 import GalleryView from './GalleryView.jsx';
-import '../styles.css';
+import './styles.css';
 import './style.css';
 
 const DAYS_PER_WEEK = 7;

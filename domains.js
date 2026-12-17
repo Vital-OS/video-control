@@ -2,7 +2,7 @@
 // Der Video-Controller ist domänen-agnostisch; die Datenschicht (cloud.js) spricht
 // heute noch die 6Pack-Collection an — die Verdrahtung weiterer Collections kommt
 // mit der jeweiligen Aktivierung (KB-Einträge + Rules-Fragment per VitalOS-CI).
-import { SIXPACK_EXERCISE_DETAILS } from '../sixpackData.generated.js';
+import { SIXPACK_EXERCISE_DETAILS } from './sixpackData.generated.js';
 
 export const DOMAINS = [
   {

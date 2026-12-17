@@ -1,5 +1,5 @@
 // Zeit- und Frame-Logik des Schnittfensters. Ohne DOM, damit testbar.
-import { MAX_VIDEO_SECONDS, MIN_CLIP_SECONDS } from '../exerciseVideo.js';
+import { MAX_VIDEO_SECONDS, MIN_CLIP_SECONDS } from './exerciseVideo.js';
 
 // Gespeichert wird auf 1/100 s (normalizeClip). Kleiner Puffer, damit
 // das Runden die Mindestlänge nicht unterschreitet.

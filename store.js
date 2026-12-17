@@ -2,7 +2,7 @@
 // mit persistentem lokalem Cache) und Teamrolle. Ansichten abonnieren nur diesen
 // Store — Rendering und Editor leben in den View-Komponenten.
 import { useEffect, useState } from 'react';
-import { watchPhotoUser } from '../photoAuth.js';
+import { watchPhotoUser } from './photoAuth.js';
 import { canManageTeam, watchVideos } from './cloud.js';
 
 export function problem(error) {

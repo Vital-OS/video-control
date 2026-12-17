@@ -2,11 +2,11 @@ import { getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { collection, doc, getDoc, onSnapshot, updateDoc } from 'firebase/firestore';
 import { getBlob, getDownloadURL, getStorage, ref } from 'firebase/storage';
-import { firestoreDb } from '../firebaseDb.js';
-import { uploadExerciseVideo } from '../exerciseVideoCloud.js';
+import { firestoreDb } from './firebaseDb.js';
+import { uploadExerciseVideo } from './exerciseVideoCloud.js';
 import { serverCut, serverStatus } from './serverApi.js';
-import { config } from '../firebaseConfig.js';
-import { EXERCISE_VIDEO_COLLECTION, parseExerciseVideoRecord, normalizeClip, planExerciseClipUpload } from '../exerciseVideo.js';
+import { config } from './firebaseConfig.js';
+import { EXERCISE_VIDEO_COLLECTION, parseExerciseVideoRecord, normalizeClip, planExerciseClipUpload } from './exerciseVideo.js';
 
 // photoAuth initialisiert dieselbe Default-App vor dem Aufruf dieser Funktionen.
 // Persistenter lokaler Cache: die Videoliste steht beim Öffnen sofort aus dem
@@ -88,7 +88,7 @@ export async function setVideoClip(record, start, end, { onProgress } = {}) {
     onProgress?.('Videodatei wird geladen …');
     const source = await getBlob(fileRef);
     onProgress?.('Clip wird geschnitten …');
-    const { cutExerciseClip } = await import('../exerciseClipWorkerClient.js');
+    const { cutExerciseClip } = await import('./exerciseClipWorkerClient.js');
     cut = await cutExerciseClip(source, clip.start, clip.end, ratio => {
       onProgress?.(`Clip wird geschnitten … ${Math.round(ratio * 100)} %`);
     }, { exact: true });
