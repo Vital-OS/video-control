@@ -5,9 +5,16 @@
 const HEALTH_TTL = 60000;
 let cached = null;
 
+const TAILNET_VIDEO_BASE = import.meta.env?.VITE_COACH_API_BASE || 'https://ideapad.tail7a15d6.ts.net:8443/videos/';
+
 function pageBase() {
-  const href = globalThis.location?.href;
-  return href && /^https?:/.test(href) ? href : null;
+  const loc = globalThis.location;
+  if (!loc?.href || !/^https?:/.test(loc.href)) return null;
+  const host = loc.hostname || '';
+  if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host.endsWith('.ts.net')) {
+    return loc.href;
+  }
+  return TAILNET_VIDEO_BASE;
 }
 
 // Status des Heimserver-Pfads; null bedeutet "nur Cloud".
